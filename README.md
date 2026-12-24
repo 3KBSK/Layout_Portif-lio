@@ -2,7 +2,7 @@
 
 [Português](#português) | [English](#english)
 
-![Preview da página inicial / Home page preview](docs/preview.png)
+![Preview da página inicial / Home page preview](portfolio/assets/preview.png)
 
 ## Português
 
@@ -39,7 +39,7 @@ Em **Settings > Pages**, escolha **Deploy from a branch**, selecione a branch `m
 
 A responsive portfolio to showcase projects, skills, experience and contact details, with a built-in browser editor. No frameworks and no build step. The interface text is in Portuguese.
 
-![Seção de projetos / Projects section](docs/projetos.png)
+![Seção de projetos / Projects section](portfolio/assets/projetos.png)
 
 ### Features
 - Projects with category filters, search and a details window
