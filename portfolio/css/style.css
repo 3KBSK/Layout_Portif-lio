@@ -1,0 +1,119 @@
+/* 1. Cores e base */
+:root {
+  color-scheme: dark;
+  --fundo: #0d1210;
+  --card: #151c19;
+  --texto: #edf3f0;
+  --suave: #9dafa7;
+  --linha: #2a3631;
+  --destaque: #3ddc97;
+  --sobre-destaque: #06281a;
+}
+:root[data-tema="claro"] {
+  color-scheme: light;
+  --fundo: #f5f8f7;
+  --card: #ffffff;
+  --texto: #111a16;
+  --suave: #53655d;
+  --linha: #d5dfda;
+  --destaque: #08734a;
+  --sobre-destaque: #ffffff;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { background: var(--fundo); color: var(--texto); font: 1rem/1.65 Inter, system-ui, sans-serif; }
+h1, h2, h3 { font-family: "Bricolage Grotesque", system-ui, sans-serif; line-height: 1.1; }
+h1 { font-size: clamp(2.3rem, 7vw, 4.6rem); letter-spacing: -.025em; max-width: 16ch; }
+h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); margin-bottom: 1.5rem; }
+a { color: inherit; text-underline-offset: 4px; }
+img { display: block; width: 100%; }
+:focus-visible { outline: 2px solid var(--destaque); outline-offset: 3px; }
+.container { width: min(1060px, 100% - 2.5rem); margin-inline: auto; }
+.suave { color: var(--suave); font-size: .9rem; }
+
+/* 2. Botões e campos */
+.botao, input, textarea {
+  font: inherit; color: inherit; background: var(--card);
+  border: 1px solid var(--linha); border-radius: 8px; padding: .6rem 1rem;
+}
+.botao { cursor: pointer; text-decoration: none; font-size: .92rem; font-weight: 500; }
+.botao:hover { border-color: var(--destaque); }
+.primario, .botao[aria-pressed="true"] { background: var(--destaque); border-color: var(--destaque); color: var(--sobre-destaque); }
+.link { font: inherit; color: var(--destaque); background: none; border: 0; cursor: pointer; text-decoration: underline; }
+input, textarea { width: 100%; }
+textarea { resize: vertical; }
+
+/* 3. Cabeçalho */
+.pular { position: absolute; left: -999px; }
+.pular:focus { left: 1rem; top: 1rem; z-index: 20; background: var(--card); padding: .5rem 1rem; }
+.topo { position: sticky; top: 0; z-index: 10; background: var(--fundo); border-bottom: 1px solid var(--linha); }
+.topo-linha { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; padding-block: .8rem; }
+.marca { margin-right: auto; font-weight: 600; text-decoration: none; }
+.menu { display: flex; gap: 1.5rem; }
+.menu a { color: var(--suave); text-decoration: none; }
+.menu a:hover { color: var(--texto); }
+.so-mobile { display: none; }
+
+/* 4. Seções */
+section { padding-block: 4.5rem; border-bottom: 1px solid var(--linha); }
+.hero { padding-block: clamp(4rem, 11vw, 8rem); }
+.status { color: var(--destaque); margin-bottom: 1rem; }
+.status::before { content: "● "; }
+.intro { color: var(--suave); font-size: 1.15rem; max-width: 56ch; margin-block: 1.5rem 2rem; }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+
+/* 5. Projetos */
+.ferramentas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.filtros, .tags { display: flex; flex-wrap: wrap; gap: .5rem; }
+.ferramentas input { max-width: 320px; }
+.projetos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 2.5rem 1.5rem; margin-top: 1rem; }
+.projeto img { aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; border: 1px solid var(--linha); margin-bottom: 1rem; }
+.projeto h3 { font-size: 1.35rem; margin-bottom: .4rem; }
+.projeto p { color: var(--suave); margin-bottom: .8rem; }
+.tags { list-style: none; padding: 0; margin-bottom: 1rem; }
+.tags li { font-size: .8rem; border: 1px solid var(--linha); border-radius: 99px; padding: .1rem .7rem; }
+
+/* 6. Stack e experiência */
+.linhas > div { display: grid; grid-template-columns: 240px 1fr; gap: .5rem 2rem; padding-block: 1.2rem; border-top: 1px solid var(--linha); }
+.linhas dt, .linhas h3 { font-weight: 600; font-size: 1.1rem; }
+.linhas dd, .linhas p, .linhas ul { color: var(--suave); }
+
+/* 7. Contato e rodapé */
+#formContato { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 700px; margin-top: 1.5rem; }
+.largo { grid-column: 1 / -1; }
+#formContato button { justify-self: start; }
+footer { padding-block: 2rem; }
+
+/* 8. Modal e aviso */
+dialog { margin: auto; width: min(720px, 100% - 2rem); max-height: 90vh; color: var(--texto); background: var(--card); border: 1px solid var(--linha); border-radius: 14px; padding: 1.5rem; }
+dialog::backdrop { background: rgb(0 0 0 / .7); }
+dialog img { border-radius: 8px; margin-block: 1rem; }
+dialog h4 { margin-top: 1rem; }
+dialog .acoes { margin-top: 1.5rem; }
+#aviso { position: fixed; bottom: 1.5rem; left: 50%; translate: -50%; background: var(--texto); color: var(--fundo); padding: .6rem 1rem; border-radius: 8px; opacity: 0; pointer-events: none; }
+#aviso.visivel { opacity: 1; }
+
+/* 9. Celular */
+@media (max-width: 700px) {
+  .so-mobile { display: block; }
+  .menu { display: none; order: 1; width: 100%; flex-direction: column; gap: .7rem; }
+  .menu.aberto { display: flex; }
+  .linhas > div, #formContato { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* 10. Editor */
+[hidden] { display: none !important; }
+select { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--linha); border-radius: 8px; padding: .6rem; width: 100%; }
+#editor h3 { margin-block: 1.5rem .5rem; }
+#editor label { display: block; margin-bottom: .8rem; font-size: .9rem; }
+details { border: 1px solid var(--linha); border-radius: 8px; padding: .7rem 1rem; margin-bottom: .6rem; }
+summary { cursor: pointer; font-weight: 600; }
+details[open] summary { margin-bottom: 1rem; }
+.barra { position: sticky; bottom: -1.5rem; background: var(--card); padding-block: 1rem; gap: .5rem; }
+
+/* 11. Textos longos */
+.projeto, #modal { overflow-wrap: anywhere; }
+.projeto { min-width: 0; }
+#modal p { white-space: pre-line; }
+.completo { margin-top: 1rem; }
