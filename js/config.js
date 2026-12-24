@@ -1,5 +1,9 @@
-// Cole os dados do seu projeto Supabase (botão "Connect" no painel).
-// A chave publishable pode ficar no site. NUNCA coloque aqui a chave secret.
-const SUPABASE_URL = "";
-const SUPABASE_KEY = "";
-const configurado = Boolean(SUPABASE_URL && SUPABASE_KEY);
+
+const SUPABASE_URL = "https://zuwacazcduqjwkythqhl.supabase.co";
+
+const SUPABASE_ANON_KEY = "sb_publishable_F3B-SO1O7BI8d4FK6TlgPw_gavurucm";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
